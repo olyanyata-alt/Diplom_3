@@ -104,3 +104,7 @@ class BasePage:
             driver.find_element(*locator).text
             and driver.find_element(*locator).text != old_text
     )
+
+    @allure.step('Открываю страницу')
+    def open_page(self, url):
+        self.driver.get(url)

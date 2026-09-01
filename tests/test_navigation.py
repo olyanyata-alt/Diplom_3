@@ -9,9 +9,10 @@ class TestNavigation:
     @allure.title('Переход в раздел "Лента заказов"')
     @allure.description('Проверка перехода с главной страницы в раздел "Лента заказов" по клику на кнопку "Лента заказов"')
     def test_transition_to_orders_feed(self, driver):
-        driver.get(Urls.BASE_URL)
+        
         main_page = MainPage(driver)
 
+        main_page.open_page(Urls.BASE_URL)
         main_page.click_orders_feed_button()
         main_page.wait_for_url(Urls.ORDERS_FEED_URL)
 
@@ -20,9 +21,10 @@ class TestNavigation:
     @allure.title('Переход в раздел "Конструктор"')
     @allure.description('Проверка перехода из раздела "Лента заказов" в раздел "Конструктор" по клику на кнопку "Конструктор"')
     def test_transition_to_constructor(self, driver):
-        driver.get(Urls.BASE_URL)
+        
         main_page = MainPage(driver)
 
+        main_page.open_page(Urls.BASE_URL)
         main_page.click_orders_feed_button()
         main_page.wait_for_url(Urls.ORDERS_FEED_URL)
         main_page.click_constructor_button()
